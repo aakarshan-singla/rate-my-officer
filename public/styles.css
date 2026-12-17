@@ -35,3 +35,7 @@ button.ghost { background: transparent; border: 1px solid currentColor; color: i
 table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
 dialog { border: 0; border-radius: 12px; max-width: 380px; width: 92%; }
 menu { display: flex; justify-content: flex-end; gap: 8px; padding: 0; }
+a.plain { color: inherit; text-decoration: none; }
+.center { text-align: center; }
+.flush { margin-top: 0; }
+button.tiny { font-size: .8rem; padding: 4px 10px; }

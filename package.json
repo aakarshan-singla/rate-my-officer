@@ -1,16 +1,21 @@
 {
-  "name": "rate-your-officer",
-  "version": "0.1.0",
+  "name": "rate-my-officer",
+  "version": "0.2.0",
   "description": "Public service must come with public accountability. Rate and review government officials like any service provider.",
   "type": "module",
-  "main": "src/server.js",
   "scripts": {
-    "start": "node --no-warnings src/server.js",
-    "seed": "node --no-warnings src/seed.js",
-    "test": "node --no-warnings --test test/*.test.js"
+    "build": "tsc -p tsconfig.client.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.client.json --noEmit",
+    "start": "npm run build && node --no-warnings src/server/server.ts",
+    "seed": "node --no-warnings src/server/seed.ts",
+    "test": "node --no-warnings --test test/*.test.ts"
   },
   "engines": {
-    "node": ">=22.5"
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
   },
   "license": "MIT"
 }

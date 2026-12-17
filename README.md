@@ -31,12 +31,30 @@ Rate and review government officials the way you'd rate any service provider —
 
 ## Run it
 
-Needs Node ≥ 22.5 (uses the built-in `node:sqlite`). Zero npm dependencies.
+100% TypeScript, strict mode. Needs Node ≥ 22.18, which runs `.ts` files natively and ships `node:sqlite`. The only dependencies are TypeScript and `@types/node`, both dev-only.
 
 ```bash
-npm run seed    # fictional sample data
-npm start       # http://localhost:3000
-npm test        # 15 tests
+npm install
+npm run seed       # fictional sample data
+npm start          # compiles the browser client, serves http://localhost:3000
+npm test           # 15 tests
+npm run typecheck  # strict tsc over server, client and tests
+```
+
+## Layout
+
+```
+src/
+  shared/types.ts      API contract shared by server and client
+  server/
+    app.ts             routes, auth, rate limits, moderation flow
+    scoring.ts         Bayesian + recency-weighted score, promotion bands
+    moderation.ts      PII / abuse / allegation checks
+    db.ts              schema and typed query helpers
+    server.ts, seed.ts
+  client/app.ts        browser UI (compiled to public/js)
+public/                index.html, styles.css
+test/                  node:test suites
 ```
 
 In dev mode the OTP is shown on screen. Moderator login for the seed: `9999999999`.

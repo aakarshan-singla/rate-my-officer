@@ -1,4 +1,37 @@
 import { DatabaseSync } from 'node:sqlite';
+import type { Ratings, ReviewStatus, Role } from '../shared/types.ts';
+
+// ---------- row types (mirror the schema below) ----------
+export interface DepartmentRow { id: number; name: string; jurisdiction: string }
+
+export interface OfficialRow {
+  id: number;
+  name: string;
+  designation: string;
+  grade: string | null;
+  office: string;
+  department_id: number;
+  employee_code: string | null;
+  claimed: number;
+  created_at: string;
+}
+export interface OfficialWithDeptRow extends OfficialRow { department_name: string; jurisdiction: string }
+
+export interface UserRow { id: number; phone_hash: string; role: Role; official_id: number | null; created_at: string }
+export interface OtpRow { phone_hash: string; code_hash: string; expires_at: number; attempts: number }
+
+export interface ReviewRow extends Ratings {
+  id: number;
+  official_id: number;
+  user_id: number;
+  service_type: string;
+  service_ref: string | null;
+  interaction_date: string;
+  body: string;
+  status: ReviewStatus;
+  flag_count: number;
+  created_at: string;
+}
 
 const SCHEMA = `
 PRAGMA foreign_keys = ON;
@@ -92,8 +125,27 @@ CREATE TABLE IF NOT EXISTS moderation_log (
 );
 `;
 
-export function openDb(path = process.env.RYO_DB || 'ryo.db') {
+export type Db = DatabaseSync;
+
+export function openDb(path: string = process.env.RYO_DB ?? 'ryo.db'): Db {
   const db = new DatabaseSync(path);
   db.exec(SCHEMA);
   return db;
 }
+
+/** Typed query helpers — node:sqlite returns untyped rows, so the caller names the row shape. */
+export function queries(db: Db) {
+  return {
+    get<T>(sql: string, ...params: SqlParam[]): T | undefined {
+      return db.prepare(sql).get(...params) as T | undefined;
+    },
+    all<T>(sql: string, ...params: SqlParam[]): T[] {
+      return db.prepare(sql).all(...params) as T[];
+    },
+    run(sql: string, ...params: SqlParam[]): { changes: number; lastInsertRowid: number } {
+      const r = db.prepare(sql).run(...params);
+      return { changes: Number(r.changes), lastInsertRowid: Number(r.lastInsertRowid) };
+    },
+  };
+}
+export type SqlParam = string | number | null;
