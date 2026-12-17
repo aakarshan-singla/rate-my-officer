@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rate Your Officer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <a href="#/" class="brand"><span class="mark">★</span> Rate Your Officer</a>
+    <nav>
+      <a href="#/">Officials</a>
+      <a href="#/departments">Departments</a>
+      <button id="authBtn" class="ghost">Sign in</button>
+    </nav>
+  </header>
+  <p class="tagline">Public service must come with public accountability.</p>
+  <main id="view"></main>
+
+  <dialog id="authDialog">
+    <form method="dialog" id="authForm">
+      <h2>Sign in</h2>
+      <p class="muted">One account per mobile number. Your number is hashed and never shown.</p>
+      <label>Mobile number <input name="phone" inputmode="numeric" placeholder="98XXXXXXXX" required /></label>
+      <div id="otpRow" hidden>
+        <label>6-digit code <input name="code" inputmode="numeric" maxlength="6" /></label>
+        <p id="devCode" class="muted"></p>
+      </div>
+      <p class="error" id="authError"></p>
+      <menu><button value="cancel" formnovalidate class="ghost">Cancel</button><button id="authSubmit" value="default">Send code</button></menu>
+    </form>
+  </dialog>
+
+  <footer>
+    Reviews cover official conduct only. Serious allegations are checked by a moderator —
+    for action, also complain to your state Vigilance Bureau or <a href="https://portal.cvc.gov.in" target="_blank" rel="noopener">CVC</a>.
+  </footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

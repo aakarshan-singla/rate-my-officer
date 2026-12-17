@@ -1,0 +1,16 @@
+{
+  "name": "rate-your-officer",
+  "version": "0.1.0",
+  "description": "Public service must come with public accountability. Rate and review government officials like any service provider.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "seed": "node --no-warnings src/seed.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "license": "MIT"
+}
